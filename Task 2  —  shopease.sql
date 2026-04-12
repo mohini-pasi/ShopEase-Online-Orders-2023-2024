@@ -32,12 +32,19 @@ GROUP BY return_reason
 ORDER BY total_returns DESC
 LIMIT 1;
 
--- • Which payment method is most popular, and does it vary by region?
+
 SELECT category,
 COUNT(CASE WHEN order_status = 'Returned' THEN 1 END) * 1.0 / COUNT(*) AS return_rate
 FROM cleaned_shopease_orders_2023_2024
 GROUP BY category
 ORDER BY return_rate DESC
+LIMIT 1;
+-- • Which payment method is most popular, and does it vary by region?
+
+SELECT payment_method, COUNT(*) AS total_orders
+FROM shopease_orders_2023_2024
+GROUP BY payment_method
+ORDER BY total_orders DESC
 LIMIT 1;
 
 -- • Find the top 5 products by total net revenue.
