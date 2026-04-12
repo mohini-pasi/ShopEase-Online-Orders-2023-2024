@@ -48,8 +48,10 @@ ORDER BY total_orders DESC
 LIMIT 1;
 
 -- • Find the top 5 products by total net revenue.
-SELECT payment_method, COUNT(*) AS total_orders
-FROM cleaned_shopease_orders_2023_2024
-GROUP BY payment_method
-ORDER BY total_orders DESC
-LIMIT 1;
+SELECT 
+    product_name,
+    SUM(net_revenue_inr) AS total_revenue
+FROM shopease_orders_2023_2024
+GROUP BY product_name
+ORDER BY total_revenue DESC
+LIMIT 5;
