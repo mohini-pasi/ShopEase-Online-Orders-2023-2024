@@ -45,7 +45,7 @@ This project analyzes e-commerce orders from ShopEase spanning January 2023 to D
 1. **Install required libraries:**
    ```bash
    pip install pandas numpy matplotlib
-Open Jupyter Notebook:
+Open Jupyter Notebook
 
 ```bash
 jupyter notebook
